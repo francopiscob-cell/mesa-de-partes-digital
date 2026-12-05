@@ -1,0 +1,6 @@
+# Archivos que Git no debe subir
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# Datos generados por el programa (pueden contener datos personales)
+*.xlsx
