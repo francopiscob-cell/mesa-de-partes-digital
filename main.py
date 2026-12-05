@@ -13,6 +13,7 @@ OPCIONES = {
     "1": ("Registrar nueva solicitud", interfaz.registrar),
     "2": ("Buscar expediente (código o DNI)", interfaz.buscar),
     "3": ("Ver solicitudes priorizadas", interfaz.ver_priorizadas),
+    "4": ("Actualizar estado de un expediente", interfaz.actualizar_estado),
 }
 
 

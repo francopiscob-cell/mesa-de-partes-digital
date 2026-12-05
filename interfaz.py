@@ -134,3 +134,24 @@ def buscar():
             imprimir_tabla(encontrados)
     else:
         print("  Opción inválida.")
+
+
+def actualizar_estado():
+    if not hay_registros():
+        return
+    codigo = pedir_codigo()
+    if codigo is None:
+        return
+    registros = archivo.leer_registros()
+    posicion, _ = buscar_por_codigo(registros, codigo)
+    if posicion == -1:
+        print(f"  No existe el expediente {codigo}.")
+        return
+    print(f"  Estado actual: {registros[posicion][C_EST]}")
+    for i, estado in enumerate(ESTADOS, start=1):
+        print(f"  {i}. {estado}")
+    op = pedir_validado("Nuevo estado (1-3): ", lambda t: t in ("1", "2", "3"),
+                        "Escriba 1, 2 o 3.")
+    nuevo = ESTADOS[int(op) - 1]
+    archivo.cambiar_estado(codigo, nuevo)
+    print(f"  Expediente {codigo} actualizado a '{nuevo}'.")
