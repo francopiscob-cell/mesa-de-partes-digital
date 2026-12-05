@@ -7,6 +7,7 @@ Ejecutar:  python main.py      (en Google Colab:  %run main.py)
 import archivo
 import interfaz
 from config import TELEFONOS_EMERGENCIA
+from pruebas import ejecutar_pruebas
 
 # opción del menú: (texto, función que se ejecuta)
 OPCIONES = {
@@ -14,6 +15,7 @@ OPCIONES = {
     "2": ("Buscar expediente (código o DNI)", interfaz.buscar),
     "3": ("Ver solicitudes priorizadas", interfaz.ver_priorizadas),
     "4": ("Actualizar estado de un expediente", interfaz.actualizar_estado),
+    "5": ("Ejecutar casos de prueba", ejecutar_pruebas),
 }
 
 
