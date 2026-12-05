@@ -11,6 +11,7 @@ from config import TELEFONOS_EMERGENCIA
 # opción del menú: (texto, función que se ejecuta)
 OPCIONES = {
     "1": ("Registrar nueva solicitud", interfaz.registrar),
+    "2": ("Buscar expediente (código o DNI)", interfaz.buscar),
     "3": ("Ver solicitudes priorizadas", interfaz.ver_priorizadas),
 }
 

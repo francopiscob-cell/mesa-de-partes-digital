@@ -105,3 +105,32 @@ def ver_priorizadas():
     conteo = contar_por_nivel(registros)
     print(f"\nTotal: {len(registros)}  |  CRÍTICA: {conteo[0]}  MEDIA: {conteo[1]}  "
           f"NORMAL: {conteo[2]}")
+
+
+def buscar():
+    if not hay_registros():
+        return
+    registros = archivo.leer_registros()
+    print("\n  1. Buscar por código de expediente")
+    print("  2. Buscar por DNI")
+    op = input("Opción: ").strip()
+    if op == "1":
+        codigo = pedir_codigo()
+        if codigo is None:
+            return
+        posicion, pasos = buscar_por_codigo(registros, codigo)
+        if posicion == -1:
+            print(f"  No existe el expediente {codigo}. (comparaciones: {pasos})")
+        else:
+            imprimir_ticket(registros[posicion])
+            print(f"  Encontrado en {pasos} comparación(es) entre {len(registros)} registros.")
+    elif op == "2":
+        dni = pedir_dni()
+        encontrados = buscar_por_dni(registros, dni)
+        if not encontrados:
+            print(f"  No hay solicitudes para el DNI {dni}.")
+        else:
+            print(f"\n  {len(encontrados)} solicitud(es) del DNI {dni}:\n")
+            imprimir_tabla(encontrados)
+    else:
+        print("  Opción inválida.")
